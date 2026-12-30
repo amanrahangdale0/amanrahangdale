@@ -1,0 +1,8 @@
+assets/Aman-Rahangdale-Resume.pdf
+assets/work/
+.env
+.env.*
+.vercel/
+node_modules/
+Thumbs.db
+.DS_Store

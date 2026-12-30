@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Notebook editor — Aman Rahangdale</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        src: url(assets/fonts/Inter_400Regular.woff);
+      }
+      @font-face {
+        font-family: Inter;
+        src: url(assets/fonts/Inter_700Bold.woff);
+        font-weight: 700;
+      }
+      @font-face {
+        font-family: Mono;
+        src: url(assets/fonts/DMMono_400Regular.woff);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #ece7dc;
+        color: #161513;
+        font:
+          16px/1.55 Inter,
+          Arial,
+          sans-serif;
+      }
+      main {
+        max-width: 920px;
+        width: 90%;
+        margin: 40px auto 100px;
+      }
+      header,
+      .row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      header {
+        padding: 18px 5vw;
+        background: #0d0c0b;
+        color: #f2efe9;
+      }
+      a {
+        color: inherit;
+        font-size: 14px;
+        text-underline-offset: 5px;
+      }
+      .mono {
+        font:
+          12px/1.4 Mono,
+          monospace;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+      @font-face {
+        font-family: Shippori;
+        src: url(assets/fonts/shippori600.woff);
+        font-weight: 600;
+      }
+      @font-face {
+        font-family: Inter;
+        src: url(assets/fonts/inter600.woff);
+        font-weight: 600;
+      }
+      h1,
+      h2 {
+        font:
+          600 1rem/1.12 Shippori,
+          Georgia,
+          serif;
+        letter-spacing: -0.025em;
+      }
+      h1 {
+        font-size: clamp(34px, 5vw, 52px);
+        margin: 32px 0 24px;
+      }
+      h1 span {
+        color: #d94e24;
+      }
+      h2 {
+        margin: 15px 0;
+        font-size: 26px;
+      }
+      p {
+        margin: 8px 0;
+        color: #514e47;
+        max-width: 70ch;
+      }
+      section {
+        border-top: 1px solid #16151347;
+        margin: 32px 0;
+        padding-top: 20px;
+      }
+      label {
+        font-weight: 600;
+        display: block;
+        font-size: 14px;
+        margin-top: 14px;
+      }
+      .links,
+      .meta {
+        display: grid;
+        gap: 6px 18px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .meta {
+        grid-template-columns: 3fr 2fr;
+      }
+      input,
+      textarea {
+        display: block;
+        width: 100%;
+        background: #faf8f3;
+        color: #161513;
+        border: 1px solid #16151345;
+        border-radius: 5px;
+        padding: 12px;
+        font:
+          400 16px/1.55 Inter,
+          Arial,
+          sans-serif;
+        margin-top: 6px;
+      }
+      textarea {
+        min-height: 240px;
+        resize: vertical;
+      }
+      input:focus,
+      textarea:focus,
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid #bf4920;
+        outline-offset: 3px;
+      }
+      button {
+        font:
+          600 14px/1.35 Inter,
+          Arial,
+          sans-serif;
+        border: 1px solid #16151350;
+        background: transparent;
+        border-radius: 100px;
+        color: inherit;
+        padding: 12px 19px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #161513;
+        color: #faf8f3;
+      }
+      .save {
+        background: #161513;
+        color: #faf8f3;
+      }
+      .save:hover {
+        background: #963916;
+      }
+      details {
+        padding: 17px 0;
+        border-bottom: 1px solid #16151325;
+      }
+      summary {
+        font-weight: 700;
+        cursor: pointer;
+        overflow-wrap: anywhere;
+      }
+      .remove {
+        font-size: 13px;
+        color: #943618;
+        margin-top: 12px;
+      }
+      .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 22px 0 12px;
+      }
+      #result {
+        font-weight: 700;
+        color: #963916;
+      }
+      @media (max-width: 610px) {
+        .links,
+        .meta {
+          display: block;
+        }
+        header {
+          justify-content: start;
+        }
+        h2 {
+          font-size: 24px;
+        }
+      }
+    </style>
+    <script src="content.js"></script>
+  </head>
+  <body>
+    <header>
+      <span class="mono">Aman Rahangdale / Author tools</span
+      ><a href="index.html" target="_blank" rel="noopener">Open portfolio ↗</a>
+    </header>
+    <main>
+      <h1>Notebook editor<span>.</span></h1>
+      <p>
+        Work locally on your articles, research and profile links. Save the changes to
+        <strong>content.js</strong> in the portfolio folder, then refresh the portfolio to see them. Saving
+        here does not publish anything online.
+      </p>
+      <form id="editor">
+        <section>
+          <h2>Social profiles</h2>
+          <p>Paste full links beginning with https://. Leave a field blank to keep its link inactive.</p>
+          <div class="links"></div>
+        </section>
+        <section>
+          <div class="row">
+            <h2>Articles</h2>
+            <button type="button" data-add="articles">+ Add article</button>
+          </div>
+          <div id="articles"></div>
+        </section>
+        <section>
+          <div class="row">
+            <h2>Research</h2>
+            <button type="button" data-add="research">+ Add research</button>
+          </div>
+          <div id="research"></div>
+        </section>
+        <section>
+          <h2>Save to the portfolio</h2>
+          <p>
+            Visitors can read every saved entry, including drafts. Keep a backup of the old file. When saving,
+            select the existing <strong>content.js</strong> beside <strong>index.html</strong>. If your
+            browser downloads a copy, use it to replace that file and keep the original filename.
+          </p>
+          <div class="buttons">
+            <button class="save" id="direct" type="submit">Save as content.js</button>
+            <button id="backup" type="submit">Download content.js</button>
+          </div>
+          <p id="result" role="status"></p>
+        </section>
+      </form>
+    </main>
+    <script>
+      'use strict';
+      const data = window.portfolioContent;
+      const form = document.getElementById('editor');
+      const result = document.getElementById('result');
+      const direct = document.getElementById('direct');
+      direct.hidden = !window.showSaveFilePicker;
+      let dirty = false;
+      function mark() {
+        dirty = true;
+        result.textContent = 'Unsaved changes';
+      }
+      form.addEventListener('input', mark);
+      window.addEventListener('beforeunload', (event) => {
+        if (dirty) {
+          event.preventDefault();
+          event.returnValue = '';
+        }
+      });
+      function field(parent, title, key, value, kind = 'text') {
+        const label = document.createElement('label');
+        label.textContent = title;
+        const control = document.createElement(kind === 'textarea' ? 'textarea' : 'input');
+        if (kind !== 'textarea') control.type = kind;
+        control.name = key;
+        control.value = value || '';
+        if (kind === 'url') {
+          control.pattern = 'https://.+';
+          control.placeholder = 'https://';
+          control.title = 'Use a complete HTTPS link';
+        } else control.required = true;
+        label.append(control);
+        parent.append(label);
+        return control;
+      }
+      for (const [name, url] of Object.entries(data.profiles))
+        field(document.querySelector('.links'), name, name, url, 'url');
+      function add(group, item, open = false) {
+        const entry = document.createElement('details');
+        const summary = document.createElement('summary');
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+        const title = field(meta, 'Title', 'title', item.title);
+        const status = field(meta, 'Date or status', 'status', item.status);
+        const update = () => {
+          summary.textContent = title.value.trim() || 'Untitled entry';
+        };
+        update();
+        title.addEventListener('input', update);
+        entry.append(summary, meta);
+        const body = field(
+          entry,
+          'Writing · Leave a blank line between paragraphs',
+          'body',
+          item.paragraphs.join('\n\n'),
+          'textarea'
+        );
+        for (const el of [title, status, body])
+          el.addEventListener('input', () => el.setCustomValidity(el.value.trim() ? '' : 'Enter some text.'));
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.textContent = 'Remove entry';
+        remove.className = 'remove';
+        remove.addEventListener('click', () => {
+          if ((!title.value && !body.value) || confirm('Remove this entry from the editor?')) {
+            entry.remove();
+            mark();
+          }
+        });
+        entry.append(remove);
+        document.getElementById(group).append(entry);
+        entry.open = open;
+        if (open) {
+          title.focus();
+          mark();
+        }
+      }
+      for (const group of ['articles', 'research']) for (const item of data[group]) add(group, item);
+      for (const button of document.querySelectorAll('[data-add]')) {
+        button.addEventListener('click', () =>
+          add(button.dataset.add, { title: '', status: 'Draft', paragraphs: [] }, true)
+        );
+      }
+      form.addEventListener(
+        'invalid',
+        (e) => {
+          const parent = e.target.closest('details');
+          if (parent) parent.open = true;
+        },
+        true
+      );
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const next = { profiles: {} };
+        for (const name of Object.keys(data.profiles))
+          next.profiles[name] = form.elements.namedItem(name).value.trim();
+        for (const group of ['articles', 'research']) {
+          next[group] = [...document.getElementById(group).children].map((el) => {
+            const value = (k) => el.querySelector('[name="' + k + '"]').value.trim();
+            return {
+              title: value('title'),
+              status: value('status'),
+              paragraphs: value('body')
+                .split(/\n\s*\n/)
+                .map((s) => s.trim()),
+            };
+          });
+        }
+        const source =
+          '// Edit with edit.html or change the entries below.\nwindow.portfolioContent = ' +
+          JSON.stringify(next, null, 2) +
+          ';\n';
+        const file = new Blob([source], { type: 'text/javascript;charset=utf-8' });
+        if (e.submitter === direct && window.showSaveFilePicker) {
+          try {
+            const handle = await window.showSaveFilePicker({ suggestedName: 'content.js' });
+            if (handle.name !== 'content.js') {
+              result.textContent = 'Choose a file named content.js. No changes were written.';
+              return;
+            }
+            const stream = await handle.createWritable();
+            await stream.write(file);
+            await stream.close();
+            result.textContent = 'Saved. Refresh the portfolio to see the changes.';
+            dirty = false;
+          } catch (error) {
+            result.textContent =
+              error.name === 'AbortError'
+                ? 'Save cancelled.'
+                : 'Use Download content.js to save a copy instead.';
+          }
+          return;
+        }
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(file);
+        link.download = 'content.js';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+        dirty = false;
+        result.textContent = 'Use the downloaded content.js to replace the file beside index.html.';
+      });
+    </script>
+  </body>
+</html>
